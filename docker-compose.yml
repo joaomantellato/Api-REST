@@ -1,0 +1,16 @@
+# Sobe um MySQL local compatível com o application.properties.
+# Uso: docker compose up -d
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: mysql-concessionaria
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: concessionaria
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+
+volumes:
+  mysql-data:
